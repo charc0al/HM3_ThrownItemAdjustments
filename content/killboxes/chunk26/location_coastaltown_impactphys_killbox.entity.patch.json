@@ -301,18 +301,18 @@
 								"rotation": {
 									"x": -0.0,
 									"y": 0.0,
-									"z": -44.99999517032684
+									"z": -45
 								},
 								"position": {
 									"x": -59.5,
-									"y": 87.0,
-									"z": 20.0
+									"y": 86.5,
+									"z": 16.6
 								}
 							}
 						},
 						"m_vGlobalSize": {
 							"type": "SVector3",
-							"value": { "x": 15.0, "y": 6.0, "z": 2.0 }
+							"value": { "x": 15.0, "y": 6.0, "z": 1.0 }
 						},
 						"m_eidParent": {
 							"type": "SEntityTemplateReference",
@@ -818,19 +818,19 @@
 							"value": {
 								"rotation": {
 									"x": -0.0,
-									"y": 0.0,
+									"y": 10.0,
 									"z": -44.99999517032684
 								},
 								"position": {
 									"x": -105.0,
 									"y": -121.0,
-									"z": 8.5
+									"z": 9.5
 								}
 							}
 						},
 						"m_vGlobalSize": {
 							"type": "SVector3",
-							"value": { "x": 12.0, "y": 4.0, "z": 1.5 }
+							"value": { "x": 12.0, "y": 4.0, "z": 0.5 }
 						},
 						"m_eidParent": {
 							"type": "SEntityTemplateReference",
