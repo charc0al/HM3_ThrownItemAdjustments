@@ -1,0 +1,1 @@
+{"factory":"[assembly:/_pro/scenes/bricks/globaldata.brick].pc_entitytype","blueprint":"[assembly:/_pro/scenes/bricks/globaldata.brick].pc_entityblueprint","patch":[{"PatchEntity":["2044d275428ff35d",{"RemoveProperty":"m_materialArch"}]}],"patchVersion":7}
