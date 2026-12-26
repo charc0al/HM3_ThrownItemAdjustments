@@ -3,6 +3,24 @@
 	"tbluHash": "00D86D84723DECC6",
 	"patch": [
 		{
+			"SubEntityOperation": [
+				"d6ed3028a877d200",
+				{
+					"SetPropertyValue": {
+						"property_name": "m_mTransform",
+						"value": {
+							"rotation": { "x": -0.0, "y": 0.0, "z": -0.0 },
+							"position": {
+								"x": 32.0,
+								"y": -68.0,
+								"z": 44.0
+							}
+						}
+					}
+				}
+			]
+		},
+		{
 			"AddEntity": [
 				"cafe45a0eeaa0a04",
 				{
@@ -22,13 +40,13 @@
 								"position": {
 									"x": 38.0,
 									"y": -93.0,
-									"z": 44.0
+									"z": 42.5
 								}
 							}
 						},
 						"m_vGlobalSize": {
 							"type": "SVector3",
-							"value": { "x": 20.0, "y": 20.0, "z": 2.0 }
+							"value": { "x": 20.0, "y": 20.0, "z": 0.5 }
 						},
 						"m_eidParent": {
 							"type": "SEntityTemplateReference",
@@ -59,13 +77,13 @@
 								"position": {
 									"x": 72.0,
 									"y": -39.0,
-									"z": 56.0
+									"z": 58.0
 								}
 							}
 						},
 						"m_vGlobalSize": {
 							"type": "SVector3",
-							"value": { "x": 14.0, "y": 23.0, "z": 1.0 }
+							"value": { "x": 14.0, "y": 23.0, "z": 0.5 }
 						},
 						"m_eidParent": {
 							"type": "SEntityTemplateReference",
@@ -170,13 +188,13 @@
 								"position": {
 									"x": 96.0,
 									"y": 14.0,
-									"z": 50.0
+									"z": 53.0
 								}
 							}
 						},
 						"m_vGlobalSize": {
 							"type": "SVector3",
-							"value": { "x": 55.0, "y": 8.0, "z": 2.0 }
+							"value": { "x": 55.0, "y": 8.0, "z": 0.5 }
 						},
 						"m_eidParent": {
 							"type": "SEntityTemplateReference",
@@ -289,13 +307,13 @@
 								"position": {
 									"x": 32.0,
 									"y": -68.0,
-									"z": 44.0
+									"z": 42.70000076293945
 								}
 							}
 						},
 						"m_vGlobalSize": {
 							"type": "SVector3",
-							"value": { "x": 4.0, "y": 10.0, "z": 1.0 }
+							"value": { "x": 4.0, "y": 10.0, "z": 0.5 }
 						},
 						"m_eidParent": {
 							"type": "SEntityTemplateReference",
