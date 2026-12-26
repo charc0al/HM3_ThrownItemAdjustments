@@ -9,18 +9,18 @@
 	"conditions": { "supportedGames": ["h3"] },
 	"options": [
 		{
-			"id": "change-this-to-something-else-e056fe889e87ecec",
+			"id": "briefcase-throw",
 			"type": "selection",
 			"name": "Briefcase Throw",
-			"defaultValue": "change-this-to-something-else-d5132127f104cf52",
+			"defaultValue": "briefcase-47-strength",
 			"options": [
 				{
-					"id": "change-this-to-something-else-51bfba956f77d5cd",
+					"id": "briefcase-vanilla",
 					"name": "No changes",
 					"description": "No changes to briefcase throw."
 				},
 				{
-					"id": "change-this-to-something-else-7424b06bd094a26b",
+					"id": "briefcase-charc0al",
 					"name": "Faster throw - Charc0al's Recommendation",
 					"description": "Most briefcases: 47 strength | Common (leather, military) briefcases: Human strength | Sieger 300 Briefcase: Extreme | Purple Briefcase: Ridiculous | Chinese Briefcase: TO THE MOON",
 					"data": {
@@ -28,7 +28,7 @@
 					}
 				},
 				{
-					"id": "change-this-to-something-else-37b44b06368cab4e",
+					"id": "briefcase-human-strength",
 					"name": "Faster throw - Human strength",
 					"description": "Throw briefcases at the same speed as other thrown items, hits with more realistic impact force.",
 					"data": {
@@ -36,13 +36,13 @@
 					}
 				},
 				{
-					"id": "change-this-to-something-else-d5132127f104cf52",
+					"id": "briefcase-47-strength",
 					"name": "Faster throw - 47 strength",
 					"description": "Throw briefcases at world class assassin strength. Normal item throw speed, with an amount of knockback that feels like it belongs in vanilla WoA.",
 					"data": { "contentFolders": ["content/briefcases/47"] }
 				},
 				{
-					"id": "change-this-to-something-else-79b8eeabd5decfe3",
+					"id": "briefcase-extreme-strength",
 					"name": "Faster throw - Extreme strength",
 					"description": "Hits just hard enough to send NPCs over Whittleton Creek fences.",
 					"data": {
@@ -50,7 +50,7 @@
 					}
 				},
 				{
-					"id": "change-this-to-something-else-75fa9b69a2483881",
+					"id": "briefcase-ridiculous-strength",
 					"name": "Faster throw - Actually Ridiculous strength",
 					"description": "Throw briefcases at superhuman speed and send NPCs flying.",
 					"data": {
@@ -58,7 +58,7 @@
 					}
 				},
 				{
-					"id": "change-this-to-something-else-3f83cf86fa5ea5f6",
+					"id": "briefcase-to-the-moon",
 					"name": "Faster throw - TO THE MOON",
 					"description": "No one in their right mind would choose this option.",
 					"data": {
@@ -68,7 +68,7 @@
 			]
 		},
 		{
-			"id": "change-this-to-something-else-9fef2f54e0107f6a",
+			"id": "ica-homing-banana",
 			"type": "boolean",
 			"name": "ICA Homing Banana",
 			"description": "Just a bit of fun",
@@ -76,7 +76,7 @@
 			"data": { "contentFolders": ["content/banana"] }
 		},
 		{
-			"id": "change-this-to-something-else-eabbf77ca4850171",
+			"id": "npc-killboxes",
 			"type": "boolean",
 			"name": "NPC Killboxes",
 			"description": "Makes it possible to get accident kills with thrown KO items by adding kill boxes to every map in the game! I added almost 300 killboxes across all maps, pretty much every ledge you can knock someone off can be fatal with a briefcase or other thrown item! (Briefcases work best)",
@@ -84,12 +84,12 @@
 			"data": { "contentFolders": ["content/killboxes"] }
 		},
 		{
-			"id": "change-this-to-something-else-9819e77b3817e805",
+			"id": "no-lock-on",
 			"type": "optionGroup",
 			"name": "No Lock-on",
 			"options": [
 				{
-					"id": "change-this-to-something-else-d757b0310ab400ff",
+					"id": "no-lock-on-grenades-and-proximity-items",
 					"type": "boolean",
 					"name": "Grenades & Proximity Items",
 					"description": "Turn off lock-on for throwing grenades and proximity explosives / items, including things like the chloroform flask and the durian.",
@@ -97,7 +97,7 @@
 					"data": { "contentFolders": ["content/grenades"] }
 				},
 				{
-					"id": "change-this-to-something-else-a49c3e8f3b504358",
+					"id": "no-lock-on-remote-items",
 					"type": "boolean",
 					"name": "Remote Explosives & Items",
 					"description": "Turn off lock-on for throwing remote explosives and other remote items like the remote taser",
@@ -107,12 +107,12 @@
 			]
 		},
 		{
-			"id": "change-this-to-something-else-5d8754ea7b85fef",
+			"id": "impact-force",
 			"type": "optionGroup",
 			"name": "Impact Force",
 			"options": [
 				{
-					"id": "change-this-to-something-else-c824398d51307d16",
+					"id": "impact-force-ko-items",
 					"type": "boolean",
 					"name": "KO Items",
 					"description": "Adds ragdoll impact force to KO items. Each item has it's own impact force based on what feels natural for the items of different weights.",
@@ -120,7 +120,7 @@
 					"data": { "contentFolders": ["content/impact/ko"] }
 				},
 				{
-					"id": "change-this-to-something-else-85d71a923e0e1da",
+					"id": "impact-force-lethal-items",
 					"type": "boolean",
 					"name": "Lethal Items",
 					"description": "Adds ragdoll impact force to LETHAL items. Each item has it's own impact force based on what feels natural for the items of different weights.",
@@ -130,12 +130,12 @@
 			]
 		},
 		{
-			"id": "change-this-to-something-else-d109df59f4eca84c",
+			"id": "throw-hud",
 			"type": "optionGroup",
 			"name": "Throw HUD",
 			"options": [
 				{
-					"id": "change-this-to-something-else-58583a2a8f35adb7",
+					"id": "throw-hud-dot-reticle",
 					"type": "boolean",
 					"name": "Dot Reticle",
 					"description": "Changes the thrown object reticle into a dot",
@@ -144,7 +144,7 @@
 					"data": { "contentFolders": ["content/throw_target"] }
 				},
 				{
-					"id": "change-this-to-something-else-4821c2c8430b30c5",
+					"id": "throw-hud-hide-arc",
 					"type": "boolean",
 					"name": "Hide Arc",
 					"description": "Hides the 3D throw arc",
@@ -155,12 +155,12 @@
 			]
 		},
 		{
-			"id": "change-this-to-something-else-1076f04e1e69c890",
+			"id": "loadout",
 			"type": "optionGroup",
 			"name": "Loadout",
 			"options": [
 				{
-					"id": "change-this-to-something-else-dca8d695d6b485bd",
+					"id": "loadout-common-throwables",
 					"type": "boolean",
 					"name": "Common Throwables",
 					"description": "(Peacock required) Adds some fun common items to the loadout screen including Frying Pan, Propane Flask, Chloroform, Brick, and a few more",
