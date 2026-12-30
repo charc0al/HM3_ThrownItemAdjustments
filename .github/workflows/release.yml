@@ -9,24 +9,28 @@ on:
             - main
 
 jobs:
-    build:
+    validate:
+        uses: ./.github/workflows/validate.yml
+        permissions:
+            contents: read
+
+    release:
         runs-on: ubuntu-latest
-        if: "!startsWith(github.ref, 'refs/tags/')"
+        needs: validate
 
         steps:
-            - uses: actions/checkout@v2
+            - uses: actions/checkout@v7
               with:
                   ref: "main"
                   fetch-depth: 0
 
             - name: Set up Node.js
-              uses: actions/setup-node@v3
+              uses: actions/setup-node@v7
               with:
-                  node-version: 20
+                  node-version: 24
 
             - name: Install dependencies
-              run: |
-                  npm install
+              run: npm ci --ignore-scripts
 
             - name: Create .releaserc
               env:
@@ -57,6 +61,18 @@ jobs:
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+            - name: Get latest framework version
+              if: ${{ steps.newVersion.outputs.new-release-version }}
+              id: latestFramework
+              uses: pozetroninc/github-action-get-latest-release@v0.7.0
+              with:
+                  repository: hitman-rs/simple-mod-framework
+                  token: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Set up 7-Zip
+              if: ${{ steps.newVersion.outputs.new-release-version }}
+              uses: milliewalky/setup-7-zip@ce4c26956d369e4cce6c1a7c114a4ed6c98f458f
+
             - name: Update manifest.json version
               if: ${{ steps.newVersion.outputs.new-release-version }}
               uses: jossef/action-set-json-field@v2
@@ -65,13 +81,21 @@ jobs:
                   field: "version"
                   value: ${{ steps.newVersion.outputs.new-release-version }}
 
-            - name: Update manifest.json updateCheck
+            - name: Update manifest.json frameworkVersion
               if: ${{ steps.newVersion.outputs.new-release-version }}
               uses: jossef/action-set-json-field@v2
               with:
                   file: "manifest.json"
-                  field: "updateCheck"
-                  value: ${{ format('https://github.com/{0}/releases/latest/download/updates.json', github.repository) }}
+                  field: "frameworkVersion"
+                  value: ${{ steps.latestFramework.outputs.release }}
+
+            - name: Update manifest.json url
+              if: ${{ steps.newVersion.outputs.new-release-version }}
+              uses: jossef/action-set-json-field@v2
+              with:
+                  file: "manifest.json"
+                  field: "url"
+                  value: ${{ format('https://github.com/{0}', github.repository) }}
 
             - name: Get mod ID
               if: ${{ steps.newVersion.outputs.new-release-version }}
@@ -121,7 +145,7 @@ jobs:
                       # ${{ steps.modName.outputs.prop }}
                       ${{ steps.modDesc.outputs.prop }}
 
-                      [Install](https://hitman-resources.netlify.app/smf-install-link/${{ format('https://github.com/{0}/releases/latest/download/mod.framework.zip', github.repository) }}) | [Download](${{ format('https://github.com/{0}/releases/latest/download/mod.framework.zip', github.repository) }})
+                      [Install](https://hitman-resources.atampy25.workers.dev/smf-install-link/${{ format('https://github.com/{0}/releases/latest/download/mod.framework.zip', github.repository) }}) | [Download](https://github.com/${{ github.repository }}/releases/latest/download/mod.framework.zip)
 
                       ---
 
@@ -143,42 +167,23 @@ jobs:
               with:
                   token: ${{ secrets.GITHUB_TOKEN }}
                   config_file: .github/tag-changelog-config.js
-                  exclude_types: other,docs,chore,build,amend,refactor
+                  exclude_types: other,docs,chore,build,ci,amend,refactor
 
-            - name: Copy files
+            - name: Package mod
               if: ${{ steps.newVersion.outputs.new-release-version }}
-              env:
-                  TARGETDIR: ${{ steps.modID.outputs.prop }}
+              shell: bash
               run: |
-                  mkdir $TARGETDIR
-                  for file in *;do test "$file" != "$TARGETDIR" && cp -r "$file" "$TARGETDIR/";done
-                  rm -rf "$TARGETDIR/node_modules"
-                  rm "$TARGETDIR/package.json" "$TARGETDIR/package-lock.json" "$TARGETDIR/README.md"
-
-            - name: Create ZIP
-              if: ${{ steps.newVersion.outputs.new-release-version }}
-              uses: TheDoctor0/zip-release@4fb9e4ff72847dd3d1c111cf63834e353ed7cb3d
-              with:
-                  filename: mod.framework.zip
-                  path: ${{ steps.modID.outputs.prop }}
-
-            - name: Create updates.json
-              if: ${{ steps.newVersion.outputs.new-release-version }}
-              env:
-                  VERSION: ${{ toJSON(steps.newVersion.outputs.new-release-version) }}
-                  CHANGELOG: ${{ toJSON(steps.changelog.outputs.changes) }}
-                  URL: ${{ format('https://github.com/{0}/releases/latest/download/mod.framework.zip', github.repository) }}
-              run: |
-                  echo "{\"version\":$VERSION,\"changelog\":$CHANGELOG,\"url\":\"$URL\"}" > updates.json
+                  set -euo pipefail
+                  7z a -tzip mod.framework.zip * -xr@.modignore
+                  unzip -p mod.framework.zip manifest.json | cmp manifest.json -
 
             - name: Release
               if: ${{ steps.newVersion.outputs.new-release-version }}
               uses: softprops/action-gh-release@v1
               with:
                   name: ${{ steps.newVersion.outputs.new-release-version }}
-                  body: "[Install](https://hitman-resources.netlify.app/smf-install-link/${{ format('https://github.com/{0}/releases/download/{1}/mod.framework.zip', github.repository, steps.newVersion.outputs.new-release-version) }}) | [Download](${{ format('https://github.com/{0}/releases/download/{1}/mod.framework.zip', github.repository, steps.newVersion.outputs.new-release-version) }})\n\n${{ steps.changelog.outputs.changes }}"
+                  body: "[Install](https://hitman-resources.atampy25.workers.dev/smf-install-link/${{ format('https://github.com/{0}/releases/download/{1}/mod.framework.zip', github.repository, steps.newVersion.outputs.new-release-version) }}) | [Download](${{ format('https://github.com/{0}/releases/download/{1}/mod.framework.zip', github.repository, steps.newVersion.outputs.new-release-version) }})\n\n${{ steps.changelog.outputs.changes }}"
                   tag_name: ${{ steps.newVersion.outputs.new-release-version }}
                   repository: ${{ github.repository }}
                   files: |
                       mod.framework.zip
-                      updates.json
