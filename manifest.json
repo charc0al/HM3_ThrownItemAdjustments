@@ -5,8 +5,8 @@
   "authors": [
     "Charc0al"
   ],
-  "version": "1.13.0",
-  "frameworkVersion": "3.0.2",
+  "version": "1.13.1",
+  "frameworkVersion": "3.0.11",
   "url": "https://github.com/charc0al/HM3_ThrownItemAdjustments",
   "conditions": {
     "supportedGames": [
